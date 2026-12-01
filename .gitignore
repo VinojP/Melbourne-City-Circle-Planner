@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node
+node_modules/
+dist/
+
+# Environment and secrets
+.env
+venv/
+
+# Cached data
+data/cache/*.csv

@@ -1,2 +1,49 @@
-# Melbourne-City-Circle-Planner
-Interactive trip planner for Melbourne's free City Circle tram: explore stops, nearby landmarks, walking time and accessibility info,
+# Melbourne City Circle Tram Planner
+
+An interactive web app that helps tourists explore Melbourne using the free City Circle tram (Route 35).
+
+## The problem
+Static maps and printed guides don't consider a traveller's interests, walking distances or accessibility needs, so the City Circle tram is often underused.
+
+## Features
+- Interactive map of the City Circle route and stops
+- Nearby landmarks for each stop, with walking time estimates
+- Filters by interest (art, parks, history, food) *(planned)*
+- Real walking routes *(planned)*
+- Live tram positions *(planned)*
+- Accessibility and multi-language support *(planned)*
+
+## Tech stack
+- Backend: Python, FastAPI, pandas, GeoPandas
+- Frontend: React, Vite, Leaflet
+- Data: City of Melbourne Open Data
+
+## Getting started
+
+### Backend
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate   # Windows (use source venv/bin/activate on Mac/Linux)
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Data sources
+- City Circle Tram Stops and Route, Landmarks and Places of Interest, Footpaths: City of Melbourne Open Data Platform (CC BY 4.0)
+
+## Origins
+Started as a data analysis use case at Deakin University (data cleaning, Folium mapping, geospatial analysis) and extended into a full application.
+
+## Roadmap
+See the Issues tab.
+
+## License
+MIT

@@ -1,0 +1,6 @@
+html, body, #root { height: 100%; margin: 0; }
+.layout { display: flex; height: 100vh; font-family: system-ui, sans-serif; }
+.panel { width: 320px; padding: 16px; overflow-y: auto; background: #fafafa; border-right: 1px solid #ddd; }
+.panel ul { list-style: none; padding: 0; }
+.panel li { padding: 8px 0; border-bottom: 1px solid #eee; }
+.map { flex: 1; height: 100%; }

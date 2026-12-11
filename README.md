@@ -14,7 +14,7 @@ Static maps and printed guides don't consider a traveller's interests, walking d
 - Accessibility and multi-language support *(planned)*
 
 ## Tech stack
-- Backend: Python, FastAPI, pandas, GeoPandas
+- Backend: Python, FastAPI, pandas, NumPy
 - Frontend: React, Vite, Leaflet
 - Data: City of Melbourne Open Data
 

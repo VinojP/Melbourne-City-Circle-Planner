@@ -2,6 +2,8 @@
 
 An interactive web app that helps tourists explore Melbourne using the free City Circle tram (Route 35).
 
+![City Circle Tram Planner: map of the tram loop with nearby attractions for the selected stop](docs/screenshot.png)
+
 ## The problem
 Static maps and printed guides don't consider a traveller's interests, walking distances or accessibility needs, so the City Circle tram is often underused.
 

@@ -13,6 +13,23 @@ DATASETS = {
 
 TOURIST_THEMES = ["Leisure/Recreation", "Place Of Assembly", "Mixed Use"]
 
+# Interest categories shown in the app, keyed by the dataset's sub_theme.
+# Sub-themes not listed here (offices, car parks, gyms, private clubs) are not
+# tourist attractions, so they are left out of the nearby results.
+CATEGORY_BY_SUB_THEME = {
+    "Art Gallery/Museum": "Arts & culture",
+    "Theatre Live": "Arts & culture",
+    "Cinema": "Arts & culture",
+    "Library": "Arts & culture",
+    "Function/Conference/Exhibition Centre": "Arts & culture",
+    "Informal Outdoor Facility (Park/Garden/Reserve)": "Parks & outdoors",
+    "Outdoor Recreation Facility (Zoo, Golf Course)": "Parks & outdoors",
+    "Observation Tower/Wheel": "Parks & outdoors",
+    "Indoor Recreation Facility": "Parks & outdoors",
+    "Major Sports & Recreation Facility": "Sport",
+}
+CATEGORIES = ["Arts & culture", "Parks & outdoors", "Sport"]
+
 
 def fetch_all(dataset_id, page_size=100):
     """Fetch every record from a Melbourne Open Data dataset using offset paging."""
@@ -61,6 +78,12 @@ def load_route():
         if len(seg) > 1:
             segments.append(seg)
     return segments
+
+
+def add_categories(df):
+    """Tag each landmark with an interest category and drop non-tourist places."""
+    df = df.assign(category=df["sub_theme"].map(CATEGORY_BY_SUB_THEME))
+    return df.dropna(subset=["category"]).reset_index(drop=True)
 
 
 def cached(name, loader):

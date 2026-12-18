@@ -4,3 +4,6 @@ html, body, #root { height: 100%; margin: 0; }
 .panel ul { list-style: none; padding: 0; }
 .panel li { padding: 8px 0; border-bottom: 1px solid #eee; }
 .map { flex: 1; height: 100%; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.filters button { border: 1px solid #c8102e; background: #fff; color: #c8102e; border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+.filters button.active { background: #c8102e; color: #fff; }

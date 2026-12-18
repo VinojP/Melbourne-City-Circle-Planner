@@ -13,23 +13,31 @@ L.Marker.prototype.options.icon = L.icon({
 });
 
 const API = "http://localhost:8000";
+const CATEGORIES = ["All", "Arts & culture", "Parks & outdoors", "Sport"];
 
 export default function App() {
   const [stops, setStops] = useState([]);
   const [route, setRoute] = useState([]);
   const [selected, setSelected] = useState(null);
   const [nearby, setNearby] = useState([]);
+  const [category, setCategory] = useState("All");
 
   useEffect(() => {
     fetch(`${API}/stops`).then((r) => r.json()).then(setStops);
     fetch(`${API}/route`).then((r) => r.json()).then(setRoute);
   }, []);
 
-  function selectStop(stop) {
-    setSelected(stop);
-    fetch(`${API}/stops/${stop.stop_no}/nearby?radius_m=600`)
+  useEffect(() => {
+    if (!selected) return;
+    const params = new URLSearchParams({ radius_m: 600 });
+    if (category !== "All") params.set("category", category);
+    fetch(`${API}/stops/${selected.stop_no}/nearby?${params}`)
       .then((r) => r.json())
       .then(setNearby);
+  }, [selected, category]);
+
+  function selectStop(stop) {
+    setSelected(stop);
   }
 
   return (
@@ -41,7 +49,19 @@ export default function App() {
           <>
             <h2>{selected.name}</h2>
             <p>Stop {selected.stop_no}</p>
+            <div className="filters">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  className={c === category ? "active" : ""}
+                  onClick={() => setCategory(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
             <h3>Nearby ({nearby.length})</h3>
+            {nearby.length === 0 && <p>Nothing in this category within a 600 m walk.</p>}
             <ul>
               {nearby.map((l, i) => (
                 <li key={i}>

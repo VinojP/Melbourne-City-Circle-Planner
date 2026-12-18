@@ -232,3 +232,4 @@ venv/
 
 # Cached data
 data/cache/*.csv
+data/cache/*.graphml

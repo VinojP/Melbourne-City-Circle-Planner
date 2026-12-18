@@ -13,14 +13,15 @@ L.Marker.prototype.options.icon = L.icon({
 });
 
 const API = "http://localhost:8000";
-const CATEGORIES = ["All", "Arts & culture", "Parks & outdoors", "Sport"];
+const ALL = "All sights";
+const CATEGORIES = [ALL, "Arts & culture", "Parks & outdoors", "Sport", "Food & drink"];
 
 export default function App() {
   const [stops, setStops] = useState([]);
   const [route, setRoute] = useState([]);
   const [selected, setSelected] = useState(null);
   const [nearby, setNearby] = useState([]);
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState(ALL);
 
   useEffect(() => {
     fetch(`${API}/stops`).then((r) => r.json()).then(setStops);
@@ -30,7 +31,7 @@ export default function App() {
   useEffect(() => {
     if (!selected) return;
     const params = new URLSearchParams({ radius_m: 600 });
-    if (category !== "All") params.set("category", category);
+    if (category !== ALL) params.set("category", category);
     fetch(`${API}/stops/${selected.stop_no}/nearby?${params}`)
       .then((r) => r.json())
       .then(setNearby);

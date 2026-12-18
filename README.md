@@ -10,7 +10,7 @@ Static maps and printed guides don't consider a traveller's interests, walking d
 ## Features
 - Interactive map of the City Circle route and stops
 - Nearby landmarks for each stop, with walking time estimates
-- Filters by interest (art, parks, history, food) *(planned)*
+- Filters by interest: arts & culture, parks & outdoors, sport, food & drink
 - Real walking routes *(planned)*
 - Live tram positions *(planned)*
 - Accessibility and multi-language support *(planned)*
@@ -39,7 +39,7 @@ npm run dev
 ```
 
 ## Data sources
-- City Circle Tram Stops and Route, Landmarks and Places of Interest, Footpaths: City of Melbourne Open Data Platform (CC BY 4.0)
+- City Circle Tram Stops and Route, Landmarks and Places of Interest, Café, restaurant, bistro seats, Footpaths: City of Melbourne Open Data Platform (CC BY 4.0)
 
 ## Origins
 Started as a data analysis use case at Deakin University (data cleaning, Folium mapping, geospatial analysis) and extended into a full application.

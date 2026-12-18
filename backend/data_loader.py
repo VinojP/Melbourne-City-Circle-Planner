@@ -1,4 +1,5 @@
 import os
+import string
 import pandas as pd
 import requests
 
@@ -103,7 +104,8 @@ def load_food():
     return pd.DataFrame({
         "theme": FOOD,
         "sub_theme": df["code"].map(FOOD_INDUSTRY_CODES),
-        "feature_name": df["trading_name"].str.title(),
+        # capwords, not str.title, so "LUCY LIU'S" becomes "Lucy Liu's", not "Lucy Liu'S".
+        "feature_name": df["trading_name"].str.lower().map(string.capwords),
         "lat": df["lat"],
         "lon": df["lon"],
         "category": FOOD,

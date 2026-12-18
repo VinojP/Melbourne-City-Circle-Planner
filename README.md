@@ -9,14 +9,14 @@ Static maps and printed guides don't consider a traveller's interests, walking d
 
 ## Features
 - Interactive map of the City Circle route and stops
-- Nearby landmarks for each stop, with walking time estimates
+- Nearby landmarks for each stop, with walking times along real footpaths
 - Filters by interest: arts & culture, parks & outdoors, sport, food & drink
-- Real walking routes *(planned)*
+- Walking route from the stop to any place, drawn on the map
 - Live tram positions *(planned)*
 - Accessibility and multi-language support *(planned)*
 
 ## Tech stack
-- Backend: Python, FastAPI, pandas, NumPy
+- Backend: Python, FastAPI, pandas, NumPy, OSMnx and NetworkX (walking network and shortest paths)
 - Frontend: React, Vite, Leaflet
 - Data: City of Melbourne Open Data
 
@@ -39,6 +39,7 @@ npm run dev
 ```
 
 ## Data sources
+- Walking network: © OpenStreetMap contributors (ODbL), downloaded with OSMnx
 - City Circle Tram Stops and Route, Landmarks and Places of Interest, Café, restaurant, bistro seats, Footpaths: City of Melbourne Open Data Platform (CC BY 4.0)
 
 ## Origins

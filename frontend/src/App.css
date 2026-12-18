@@ -7,3 +7,7 @@ html, body, #root { height: 100%; margin: 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
 .filters button { border: 1px solid #c8102e; background: #fff; color: #c8102e; border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
 .filters button.active { background: #c8102e; color: #fff; }
+.panel li { cursor: pointer; }
+.panel li:hover { background: #f0f0f0; }
+.panel li.active { background: #e7f0ff; border-left: 3px solid #1f6feb; padding-left: 6px; }
+.hint { color: #666; font-size: 13px; margin: 0 0 4px; }
